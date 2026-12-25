@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 // all pages
 import '../views/insights.dart';
 import '../views/mood_page.dart';
-// import '../views/blank_pages.dart';
+import '../views/logs_page.dart';
 import '../views/profile.dart';
 import '../views/login_page.dart';
 import '../views/sign_up_page.dart';
@@ -15,7 +15,7 @@ class Routes {
   static const String forgotPassword = '/forgotPassword';
   static const String insights = '/insights';
   static const String moodPage = '/moodPage';
-  // static const String blankPages = '/blankPages';
+  static const String logsPage = '/logsPage';
   static const String profilePage = '/profilePage';
 
 //single map
@@ -25,7 +25,7 @@ class Routes {
     forgotPassword: (context) => ForgotPasswordPage(),
     insights: (context) => Insights(),
     moodPage: (context) => MoodPage(),
-    // blankPages: (context) => BlankPages(),
+    logsPage: (context) => const LogsPage(),
     profilePage: (context) => ProfilePage(),
   };
 }

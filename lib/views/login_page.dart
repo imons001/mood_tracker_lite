@@ -157,12 +157,6 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
 
-                  const SizedBox(height: 10),
-                  const Text(
-                    "Don't have an account?",
-                    style: TextStyle(color: Colors.white),
-                  ),
-
                   TextButton(
                     onPressed: () {
                       Navigator.push(
@@ -176,7 +170,6 @@ class _LoginPageState extends State<LoginPage> {
                       'Sign Up',
                       style: TextStyle(
                         color: Colors.white,
-                        fontWeight: FontWeight.bold,
                       ), //textStyle
                     ), //textButton
                   ), //text

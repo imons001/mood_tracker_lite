@@ -72,16 +72,7 @@ class _SignUpPageState extends State<SignUpPage> {
               // opens Column
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text(
-                  'Create a new account',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ), // closes Text
-
-                const SizedBox(height: 20), // closes SizedBox
+                // closes SizedBox
 
                 SizedBox(
                   width: 300,

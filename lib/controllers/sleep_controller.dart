@@ -91,4 +91,35 @@ class SleepController {
       orElse: () => {'color': Colors.grey},
     )['color'] as Color;
   }
+
+  Future<List<Map<String, dynamic>>> summarizeLogs() async {
+    // load all sleep logs
+    final logs = await loadSleepLogs();
+
+    // maps for counting and storing associated emojis
+    Map<String, int> sleepCounts = {};
+    Map<String, String> sleepEmojis = {}; // remember emoji for each label
+
+    // count occurrences and store emojis
+    for (var log in logs) {
+      sleepCounts[log.label] = (sleepCounts[log.label] ?? 0) + 1;
+      sleepEmojis[log.label] = log.emoji; // store the emoji for that label
+    }
+
+    // total number of logs
+    int totalLogs = logs.length;
+
+    // prepare summary list for chart data
+    List<Map<String, dynamic>> summary = [];
+
+    sleepCounts.forEach((label, count) {
+      summary.add({
+        'label': label,
+        'color': getSleepColor(sleepEmojis[label]!),
+        'percentage': calculatePercentage(count, totalLogs),
+      });
+    });
+
+    return summary;
+  }
 }
