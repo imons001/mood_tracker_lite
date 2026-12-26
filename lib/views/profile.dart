@@ -9,6 +9,7 @@ import '../widgets/bottom.dart';
 import '../controllers/mood_controller.dart';
 import '../controllers/sleep_controller.dart';
 import '../controllers/trigger_controller.dart';
+import '../helpers/title_style.dart';
 
 //routes
 import '../routes/routes.dart';
@@ -161,14 +162,7 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          'Profile',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: const Text('Profile', style: pageTitleStyle),
         centerTitle: true,
       ), // end of app bar
 

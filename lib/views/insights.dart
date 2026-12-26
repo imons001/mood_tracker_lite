@@ -8,6 +8,7 @@ import '../widgets/bottom.dart';
 //data models and controllers
 import '../controllers/mood_controller.dart';
 import '../models/mood_log.dart';
+import '../helpers/title_style.dart';
 //routes
 import '../routes/routes.dart';
 
@@ -173,14 +174,7 @@ class _InsightsState extends State<Insights> {
       appBar: AppBar(
         backgroundColor: Colors.transparent, // transparent app bar
         elevation: 0, // no shadow
-        title: const Text(
-          "Insights",
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: const Text("Insights", style: pageTitleStyle),
         centerTitle: true,
       ), // end of AppBar
 

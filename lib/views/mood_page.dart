@@ -16,6 +16,7 @@ import '../helpers/trigger_data.dart';
 import '../helpers/sleep_data.dart';
 import '../helpers/sleep_sheet.dart';
 import '../helpers/trigger_sheet.dart';
+import '../helpers/title_style.dart';
 //routes
 import '../routes/routes.dart';
 
@@ -159,7 +160,7 @@ class _MoodPageState extends State<MoodPage> {
                 child: Column(
                   children: [
                     const SizedBox(height: 12),
-                    Text(_titles[_tab], style: _titleStyle),
+                    Text(_titles[_tab], style: pageTitleStyle),
                     const SizedBox(height: 12),
                     _TabBarPill(tabs: _tabs, current: _tab, onTap: _goToTab),
                     Expanded(child: _buildCircles()),
@@ -200,18 +201,8 @@ class _MoodPageState extends State<MoodPage> {
   } // end build method
 } // end of _MoodPageState class
 
-// light and dark forest greens used by the tab bar and the Next button
-const Color _paleGreen = Color(0xFFCFE8C9);
+// dark forest green, for text on top of the pale green
 const Color _deepGreen = Color(0xFF123018);
-
-// rounded page title, in the same green as the tab bar
-const TextStyle _titleStyle = TextStyle(
-  fontFamily: 'Quicksand',
-  color: _paleGreen,
-  fontSize: 32,
-  fontWeight: FontWeight.w700,
-  shadows: [Shadow(color: Colors.black87, blurRadius: 6, offset: Offset(0, 2))],
-);
 
 // keeps white text readable over the bright parts of the forest
 const List<Shadow> _textShadow = [
@@ -253,7 +244,7 @@ class _TabBarPill extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 44),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: i == current ? _paleGreen : Colors.transparent,
+                      color: i == current ? paleGreen : Colors.transparent,
                       borderRadius: BorderRadius.circular(99),
                     ),
                     child: Text(
@@ -467,7 +458,7 @@ class _BackNextButtons extends StatelessWidget {
               style: FilledButton.styleFrom(
                 minimumSize: size,
                 foregroundColor: _deepGreen,
-                backgroundColor: _paleGreen,
+                backgroundColor: paleGreen,
               ),
               child: const Text('Next', style: textStyle),
             ),

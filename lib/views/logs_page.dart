@@ -16,6 +16,7 @@ import '../controllers/sleep_controller.dart';
 import '../helpers/environment_map.dart';
 import '../helpers/sleep_sheet.dart';
 import '../helpers/trigger_sheet.dart';
+import '../helpers/title_style.dart';
 //routes
 import '../routes/routes.dart';
 
@@ -75,14 +76,7 @@ class _LogsPageState extends State<LogsPage> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          "Logs",
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        title: const Text("Logs", style: pageTitleStyle),
         centerTitle: true,
       ),
       body: Stack(
@@ -112,16 +106,9 @@ class _LogsPageState extends State<LogsPage> {
             padding: const EdgeInsets.only(top: 110, bottom: 100),
             children: [
               // mood logs section
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.0),
-                child: Text(
-                  "Mood Logs",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Text("Mood Logs", style: sectionTitleStyle),
               ),
               const SizedBox(height: 16),
               if (moodHistory.isEmpty)
@@ -163,16 +150,9 @@ class _LogsPageState extends State<LogsPage> {
               const SizedBox(height: 32),
 
               // trigger logs section
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.0),
-                child: Text(
-                  "Trigger Logs",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Text("Trigger Logs", style: sectionTitleStyle),
               ),
               const SizedBox(height: 16),
               if (triggerHistory.isEmpty)
@@ -211,16 +191,9 @@ class _LogsPageState extends State<LogsPage> {
               const SizedBox(height: 32),
 
               // sleep logs section
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.0),
-                child: Text(
-                  "Sleep Logs",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                child: Text("Sleep Logs", style: sectionTitleStyle),
               ),
               const SizedBox(height: 16),
               if (sleepHistory.isEmpty)
