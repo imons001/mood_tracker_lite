@@ -89,9 +89,3 @@ flutter:
     - assets/images/forest_happy1.png
     - assets/images/forest_sleepy.png
     - .env
-
-  fonts:
-    - family: Quicksand
-      fonts:
-        - asset: assets/fonts/Quicksand-Bold.ttf
-          weight: 700
