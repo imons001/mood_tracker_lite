@@ -159,15 +159,7 @@ class _MoodPageState extends State<MoodPage> {
                 child: Column(
                   children: [
                     const SizedBox(height: 12),
-                    Text(
-                      _titles[_tab],
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        shadows: _textShadow,
-                      ),
-                    ),
+                    Text(_titles[_tab], style: _titleStyle),
                     const SizedBox(height: 12),
                     _TabBarPill(tabs: _tabs, current: _tab, onTap: _goToTab),
                     Expanded(child: _buildCircles()),
@@ -211,6 +203,15 @@ class _MoodPageState extends State<MoodPage> {
 // light and dark forest greens used by the tab bar and the Next button
 const Color _paleGreen = Color(0xFFCFE8C9);
 const Color _deepGreen = Color(0xFF123018);
+
+// rounded page title, in the same green as the tab bar
+const TextStyle _titleStyle = TextStyle(
+  fontFamily: 'Quicksand',
+  color: _paleGreen,
+  fontSize: 32,
+  fontWeight: FontWeight.w700,
+  shadows: [Shadow(color: Colors.black87, blurRadius: 6, offset: Offset(0, 2))],
+);
 
 // keeps white text readable over the bright parts of the forest
 const List<Shadow> _textShadow = [
